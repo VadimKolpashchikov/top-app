@@ -1,5 +1,11 @@
 import Image from 'next/image';
 import styles from './page.module.scss';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Top App',
+  description: 'Приложение топа рейтингов',
+};
 
 export default function Home(): React.ReactNode {
   return (
