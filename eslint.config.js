@@ -23,20 +23,21 @@ const eslintConfig = defineConfig([
   {
     files: ['**/*.{js,jsx,ts,tsx}'],
     rules: {
+      '@typescript-eslint/explicit-function-return-type': 'error',
       '@stylistic/object-curly-newline': ['error', {
-        minProperties: 3,
-        multiline: true,
-        consistent: true,
-      }],
-      '@stylistic/object-property-newline': ['error', {
-        allowAllPropertiesOnSameLine: false,
-      }],
-      '@stylistic/jsx-max-props-per-line': ['error', {
-        maximum: {
-          single: 2,
-          multi: 1,
+        ObjectExpression: {
+          minProperties: 3,
+          multiline: true,
+          consistent: true,
+        },
+        ObjectPattern: {
+          minProperties: 3,
+          multiline: true,
+          consistent: true,
         },
       }],
+      '@stylistic/object-property-newline': ['error', { allowAllPropertiesOnSameLine: true }],
+      '@stylistic/jsx-max-props-per-line': ['error', { maximum: { single: 2, multi: 1 } }],
       '@stylistic/jsx-first-prop-new-line': ['error', 'multiline-multiprop'],
       '@stylistic/jsx-closing-bracket-location': ['error', 'tag-aligned'],
     },
