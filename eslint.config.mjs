@@ -1,18 +1,46 @@
-import { defineConfig, globalIgnores } from "eslint/config";
-import nextVitals from "eslint-config-next/core-web-vitals";
-import nextTs from "eslint-config-next/typescript";
+import { defineConfig, globalIgnores } from 'eslint/config';
+import nextVitals from 'eslint-config-next/core-web-vitals';
+import nextTs from 'eslint-config-next/typescript';
+import stylistic from '@stylistic/eslint-plugin';
 
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  // Override default ignores of eslint-config-next.
   globalIgnores([
-    // Default ignores of eslint-config-next:
-    ".next/**",
-    "out/**",
-    "build/**",
-    "next-env.d.ts",
+    '.next/**',
+    'out/**',
+    'build/**',
+    'next-env.d.ts',
   ]),
+  stylistic.configs.customize({
+    indent: 2,
+    quotes: 'single',
+    semi: true,
+    jsx: true,
+    arrowParens: true,
+    braceStyle: '1tbs',
+  }),
+  {
+    files: ['**/*.{js,jsx,ts,tsx}'],
+    rules: {
+      '@stylistic/object-curly-newline': ['error', {
+        minProperties: 3,
+        multiline: true,
+        consistent: true,
+      }],
+      '@stylistic/object-property-newline': ['error', {
+        allowAllPropertiesOnSameLine: false,
+      }],
+      '@stylistic/jsx-max-props-per-line': ['error', {
+        maximum: {
+          single: 2,
+          multi: 1,
+        },
+      }],
+      '@stylistic/jsx-first-prop-new-line': ['error', 'multiline-multiprop'],
+      '@stylistic/jsx-closing-bracket-location': ['error', 'tag-aligned'],
+    },
+  },
 ]);
 
 export default eslintConfig;
